@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pensionsvergleich Österreich</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="section-label">Österreich 2026</p>
+          <h1 id="page-title">Pensionsvergleich</h1>
+          <p class="intro-copy">
+            Ein einfacher Rechner für private Entscheidungen: Regelpension, frühere Varianten und spätere Inanspruchnahme nebeneinander.
+          </p>
+        </div>
+        <div class="status-card">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Vereinfachtes Modell</strong>
+            <span>Bruttowerte, 14 Zahlungen, ohne Steuerberechnung</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Pensionsrechner">
+        <form class="panel input-panel" id="pension-form">
+          <div class="panel-header">
+            <h2>Ihre Daten</h2>
+            <button class="text-button" type="button" id="reset-button">Zurücksetzen</button>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Geburtsdatum</span>
+              <input id="birthdate" type="date" value="1966-05-15" required>
+            </label>
+
+            <label class="field">
+              <span>Geschlecht</span>
+              <select id="gender">
+                <option value="male">Mann</option>
+                <option value="female">Frau</option>
+              </select>
+            </label>
+
+            <label class="field field-wide">
+              <span>Monatliche Bruttopension zum Regelalter</span>
+              <input id="regular-pension" type="number" min="0" step="10" value="2200" inputmode="decimal">
+            </label>
+
+            <label class="field">
+              <span>Versicherungsmonate bisher</span>
+              <input id="insurance-months" type="number" min="0" step="1" value="470" inputmode="numeric">
+            </label>
+
+            <label class="field">
+              <span>Beitragsmonate bisher</span>
+              <input id="contribution-months" type="number" min="0" step="1" value="520" inputmode="numeric">
+            </label>
+
+            <label class="field">
+              <span>Schwerarbeitsmonate bisher</span>
+              <input id="heavy-months" type="number" min="0" step="1" value="0" inputmode="numeric">
+            </label>
+
+            <label class="field">
+              <span>Jahresbrutto bis Pension</span>
+              <input id="annual-base" type="number" min="0" step="500" value="42000" inputmode="decimal">
+            </label>
+          </div>
+
+          <label class="check-row">
+            <input id="continue-insured" type="checkbox" checked>
+            <span>Weitere Versicherungs- und Beitragsmonate bis zum jeweiligen Antritt mitzählen</span>
+          </label>
+
+          <div class="source-note">
+            Rechenbasis: Pensionskonto mit 1,78 % jährlicher Gutschrift, Abschläge je Pensionsart und Höchstbeitragsgrundlage 2026.
+          </div>
+        </form>
+
+        <section class="results-column" aria-live="polite">
+          <div class="panel summary-panel">
+            <div>
+              <p class="section-label">Regelalter</p>
+              <h2 id="regular-age">-</h2>
+              <p id="regular-date">-</p>
+            </div>
+            <div class="summary-number">
+              <span id="regular-monthly">-</span>
+              <small>brutto monatlich</small>
+            </div>
+          </div>
+
+          <div class="scenario-list" id="scenario-list"></div>
+        </section>
+      </section>
+
+      <section class="panel details-panel">
+        <button class="details-toggle" type="button" id="details-toggle" aria-expanded="false">
+          Regeln und Annahmen anzeigen
+        </button>
+        <div class="details-content" id="details-content" hidden>
+          <div>
+            <h3>Abschläge</h3>
+            <p>Korridorpension: 0,425 % pro Monat. Langzeitversicherung: 0,35 % pro Monat. Schwerarbeit: 0,15 % pro Monat.</p>
+          </div>
+          <div>
+            <h3>Vereinfachung</h3>
+            <p>Die App ersetzt keine Pensionsberatung. Netto, Lohnsteuer, Sonderfälle, Kinderzeiten, ausländische Zeiten und individuelle Bescheide sind nicht vollständig abgebildet.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
